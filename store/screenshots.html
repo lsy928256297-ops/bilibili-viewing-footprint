@@ -151,6 +151,178 @@
         font-size: 13px;
         font-weight: 650;
       }
+
+      .small-promo {
+        position: relative;
+        width: 440px;
+        height: 280px;
+        margin-top: 24px;
+        overflow: hidden;
+        background: #303336;
+      }
+
+      .promo-icon-frame {
+        position: absolute;
+        top: 48px;
+        left: 36px;
+        display: grid;
+        width: 176px;
+        height: 176px;
+        place-items: center;
+        border: 1px solid #dfe3e8;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 14px 34px rgb(12 14 16 / 24%);
+      }
+
+      .promo-icon-frame img {
+        display: block;
+        width: 128px;
+        height: 128px;
+      }
+
+      .promo-icon-progress {
+        position: absolute;
+        right: 20px;
+        bottom: 16px;
+        left: 20px;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #dfe3e8;
+      }
+
+      .promo-icon-progress::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 72%;
+        border-radius: inherit;
+        background: #fb7299;
+        content: "";
+      }
+
+      .promo-coverage {
+        position: absolute;
+        top: 80px;
+        right: 34px;
+        width: 168px;
+      }
+
+      .promo-track {
+        position: relative;
+        height: 12px;
+        border-radius: 6px;
+        background: #5a5f63;
+      }
+
+      .promo-track + .promo-track { margin-top: 24px; }
+
+      .promo-track span {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: inherit;
+        background: #fb7299;
+      }
+
+      .promo-track--one span:nth-child(1) {
+        left: 0;
+        width: 31%;
+      }
+
+      .promo-track--one span:nth-child(2) {
+        left: 42%;
+        width: 20%;
+      }
+
+      .promo-track--one span:nth-child(3) {
+        left: 72%;
+        width: 22%;
+      }
+
+      .promo-track--two span:nth-child(1) {
+        left: 8%;
+        width: 40%;
+      }
+
+      .promo-track--two span:nth-child(2) {
+        left: 58%;
+        width: 27%;
+      }
+
+      .promo-track--current span {
+        left: 0;
+        width: 76%;
+      }
+
+      .promo-playhead {
+        position: absolute;
+        top: -6px;
+        left: calc(76% - 1px);
+        width: 2px;
+        height: 24px;
+        border-radius: 1px;
+        background: #ffffff;
+      }
+
+      .promo-playhead::after {
+        position: absolute;
+        top: -2px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        border: 2px solid #303336;
+        border-radius: 50%;
+        background: #ffffff;
+        content: "";
+        transform: translateX(-50%);
+      }
+
+      .promo-privacy-signal {
+        position: absolute;
+        top: 26px;
+        right: 30px;
+        width: 32px;
+        height: 36px;
+        border-radius: 16px 16px 12px 12px;
+        background: #1a7b50;
+        clip-path: polygon(50% 0, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0 18%);
+      }
+
+      .promo-privacy-signal::after {
+        position: absolute;
+        top: 10px;
+        left: 11px;
+        width: 8px;
+        height: 13px;
+        border: solid #ffffff;
+        border-width: 0 3px 3px 0;
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .promo-coverage-guide {
+        position: absolute;
+        right: 34px;
+        bottom: 42px;
+        width: 168px;
+        height: 2px;
+        background: #5a5f63;
+      }
+
+      .promo-coverage-guide::before,
+      .promo-coverage-guide::after {
+        position: absolute;
+        top: -3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fb7299;
+        content: "";
+      }
+
+      .promo-coverage-guide::before { left: 0; }
+      .promo-coverage-guide::after { right: 0; }
     </style>
   </head>
   <body>
@@ -189,6 +361,23 @@
       <figure class="comment-shot">
         <img src="../artifacts/screenshots/in-page-control.png" width="1280" height="1131" loading="lazy" alt="B站评论框旁的附上观看足迹开关和预览" />
       </figure>
+    </section>
+
+    <section class="small-promo" id="small-promo" aria-label="B站观看足迹商店小型宣传图">
+      <div class="promo-icon-frame" aria-hidden="true">
+        <img src="../public/icon-128.png" width="128" height="128" alt="" />
+        <span class="promo-icon-progress"></span>
+      </div>
+      <div class="promo-coverage" aria-hidden="true">
+        <div class="promo-track promo-track--one"><span></span><span></span><span></span></div>
+        <div class="promo-track promo-track--two"><span></span><span></span></div>
+        <div class="promo-track promo-track--current">
+          <span></span>
+          <i class="promo-playhead"></i>
+        </div>
+      </div>
+      <span class="promo-privacy-signal" aria-hidden="true"></span>
+      <span class="promo-coverage-guide" aria-hidden="true"></span>
     </section>
   </body>
 </html>

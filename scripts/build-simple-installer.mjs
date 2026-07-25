@@ -1,5 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { access, chmod, cp, mkdir, rm } from "node:fs/promises";
+import {
+  access,
+  chmod,
+  cp,
+  mkdir,
+  readFile,
+  rm,
+  writeFile
+} from "node:fs/promises";
 import path from "node:path";
 import { stdout } from "node:process";
 import { fileURLToPath } from "node:url";
@@ -8,7 +16,14 @@ const projectRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   ".."
 );
-const packageName = "B站观看足迹-简易安装包-v1.0.0";
+const packageJson = JSON.parse(
+  await readFile(path.join(projectRoot, "package.json"), "utf8")
+);
+const version = packageJson.version;
+if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/u.test(version)) {
+  throw new Error("package.json must contain a semantic version");
+}
+const packageName = `B站观看足迹-简易安装包-v${version}`;
 const stagingRoot = path.join(projectRoot, ".output/simple-installer");
 const packageRoot = path.join(stagingRoot, packageName);
 const artifactPath = path.join(projectRoot, "artifacts", `${packageName}.zip`);
@@ -19,17 +34,25 @@ await rm(stagingRoot, { recursive: true, force: true });
 await rm(artifactPath, { force: true });
 await mkdir(path.join(packageRoot, "预览"), { recursive: true });
 await cp(extensionSource, path.join(packageRoot, "extension"), { recursive: true });
-await cp(
+const installGuide = await readFile(
   path.join(projectRoot, "installer/安装说明.html"),
-  path.join(packageRoot, "安装说明.html")
+  "utf8"
+);
+await writeFile(
+  path.join(packageRoot, "安装说明.html"),
+  installGuide.replaceAll("__BVF_VERSION__", version)
 );
 await cp(
   path.join(projectRoot, "installer/双击开始安装.command"),
   path.join(packageRoot, "双击开始安装.command")
 );
-await cp(
+const readme = await readFile(
   path.join(projectRoot, "installer/请先看我.txt"),
-  path.join(packageRoot, "请先看我.txt")
+  "utf8"
+);
+await writeFile(
+  path.join(packageRoot, "请先看我.txt"),
+  readme.replaceAll("__BVF_VERSION__", version)
 );
 await cp(
   path.join(projectRoot, "artifacts/screenshots/popup-active.png"),

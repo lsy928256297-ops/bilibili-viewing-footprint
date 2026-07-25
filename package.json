@@ -1,6 +1,6 @@
 {
   "name": "bilibili-viewing-footprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.9.0",
@@ -9,8 +9,9 @@
     "dev": "wxt",
     "assets:icons": "node scripts/generate-icons.mjs",
     "build": "pnpm assets:icons && wxt build",
+    "assets:installer": "node scripts/capture-installer-guide.mjs",
     "assets:store": "node scripts/capture-store-assets.mjs",
-    "package:simple": "pnpm build && node scripts/build-simple-installer.mjs",
+    "package:simple": "pnpm build && node scripts/build-simple-installer.mjs && pnpm assets:installer",
     "zip": "pnpm assets:icons && wxt zip",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

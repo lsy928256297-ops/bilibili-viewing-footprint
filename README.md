@@ -16,17 +16,19 @@
 
 ### 最简单的离线安装包
 
-下载并解压 [GitHub Release 简易安装包](https://github.com/lsy928256297-ops/bilibili-viewing-footprint/releases/latest/download/bilibili-viewing-footprint-easy-installer-v1.0.0.zip)：
+下载并解压 [GitHub Release 简易安装包](https://github.com/lsy928256297-ops/bilibili-viewing-footprint/releases/latest/download/bilibili-viewing-footprint-easy-installer.zip)：
 
 1. 双击 `安装说明.html` 查看图文攻略。
 2. Mac 用户可双击 `双击开始安装.command`，它会打开 Chrome 扩展页和正确的 `extension` 文件夹。
 3. 开启“开发者模式”，点击“加载已解压的扩展程序”，选择 `extension` 文件夹。
 
-仓库内也保留了同一版本的 [`B站观看足迹-简易安装包-v1.0.0.zip`](artifacts/B站观看足迹-简易安装包-v1.0.0.zip)，便于离线留档。
+仓库内也保留了同一版本的 [`B站观看足迹-简易安装包-v1.0.1.zip`](artifacts/B站观看足迹-简易安装包-v1.0.1.zip)，便于离线留档。
+
+![简易安装攻略预览](artifacts/screenshots/simple-installer-guide.png)
 
 ### 使用发行包
 
-1. 解压 `artifacts/bilibili-viewing-footprint-1.0.0-chrome.zip`。
+1. 解压 `artifacts/bilibili-viewing-footprint-1.0.1-chrome.zip`。
 2. 在 Chrome 打开 `chrome://extensions`，或在 Edge 打开 `edge://extensions`。
 3. 开启“开发者模式”。
 4. 点击“加载已解压的扩展程序”，选择解压后的目录。

@@ -46,11 +46,12 @@ The release build must contain only packaged JavaScript, CSS, HTML, PNG assets, 
 Final inventory:
 
 ```text
-Uncompressed files: 66,298 bytes
-Release ZIP: 28,416 bytes
-ZIP SHA-256: 058f2d9fa3936adba9215befe57d6006141a0a02d7a8a33000a7a6d7dcd0cc56
+Version: 1.0.1
+Uncompressed files: 65,890 bytes
+Release ZIP: 27,968 bytes
+ZIP SHA-256: 7eb6f2ccc6cca9598ac87c3b3d6feced6d4a5056670961f4d26c880d97a61456
 Popup screenshot SHA-256: a5ff08dc7cec30bfd1635510c3606b849b7654bf28c5de5f2c17543545db3051
-In-page screenshot SHA-256: 344fbb5021d032e94458ed7709056fc8415aafd66c8f8dc90d7199d336cbc13b
+In-page screenshot SHA-256: 5e0b7dbd8ae52076c1580cc2aff995806ffc531f7bbb9cbb705c0ec802813e3c
 ```
 
 Archive entries:
@@ -72,11 +73,13 @@ Static remote-reference review found no remote script, remote font, analytics SD
 
 ## Installer And Store Assets
 
-- Simple installer ZIP: 188,632 bytes.
-- Simple installer SHA-256: `cde107b3d00fc91ad3ced86d8e3f2d8a7efa2aba6b5d10ce4ae99ae52ac4a2fd`.
-- Desktop guide screenshot: 1280 × 1128, SHA-256 `7a62e58f49c3d91327d3422aea595a28854ae9f98a791dcab2ec52d0ea7c7c41`.
-- Mobile guide screenshot: 390 × 1708, SHA-256 `d56b3564411827e3c820cc96906d789290a5d83812a77bf3b5ef31009d1aef1b`.
-- Chrome Web Store screenshots: two RGB PNG files at exactly 1280 × 800, SHA-256 `b9c28295442cfdc4058b1fdd81490e7e2d1e4db2134d2c67cceb35301e2e44af` and `6ca4590d98f7431b4f646b6a255d277686c0939dc5d0fced35d770d73dbf6a4c`.
+- Simple installer ZIP: 187,887 bytes.
+- Simple installer SHA-256: `1e4574abaddb463ca21798af7e0989f20dd4599bd30520880e4a3105b02997b7`.
+- Desktop guide screenshot: 1280 × 1128, SHA-256 `147f7a241cc3b081ec8ada493604eabbb0df27bb78905b102932b84c1be06ce1`.
+- Mobile guide screenshot: 390 × 1708, SHA-256 `8e5cc9db31f87e309bc731d29aa63db30321bae67298772fdd13f64a31670252`.
+- Chrome Web Store screenshots: two RGB PNG files at exactly 1280 × 800, SHA-256 `541e98954b44a87c825a1ae8286d1d92cb10f1b0baf31bc521cf02de09efc80e` and `65d23c74501e03ccce8ab2af8a432e0333d97e33978504c7983854198fce6e05`.
+- Small promo asset: 440 × 280 RGB PNG without visible text, 8,709 bytes, SHA-256 `7117dea197905e256f2a1571a68fbace3cbd96b35f806639532d00561936852e`.
+- The 128 px store icon has transparent pixel bounds from `(19, 19)` through `(108, 108)`, satisfying the recommended transparent margin; SHA-256 `75062210c9a1db43f59dd1192bc32e966393832e6c246490a67bcb72aab7f3f3`.
 - Desktop and mobile guide layouts were checked for overflow, clipping, missing images, keyboard focus, skip-link behavior, and clipboard fallback.
 
 ## Publication Safety

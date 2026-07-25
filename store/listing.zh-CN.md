@@ -68,6 +68,12 @@ B站观看足迹会在本机统计普通视频页中真正连续播放过的内�
 ## 上架资料
 
 - 公开隐私政策 URL：`https://github.com/lsy928256297-ops/bilibili-viewing-footprint/blob/main/PRIVACY.md`
+- 主页 URL：`https://github.com/lsy928256297-ops/bilibili-viewing-footprint`
 - 项目支持页：`https://github.com/lsy928256297-ops/bilibili-viewing-footprint/issues`
 - 支持邮箱：在开发者信息中心选择经过验证的支持邮箱。
-- 商店截图：`artifacts/store/` 下两张 1280 × 800 PNG。
+- 商店截图：`artifacts/store/` 下两张 1280 × 800 RGB PNG。
+- 小型宣传图：`artifacts/store/small-promo-440x280.png`，440 × 280 RGB PNG，无文字。
+- 128 px 商店图标：扩展 ZIP 内的 `icon-128.png`，四周保留透明边距。
+- 分发范围：免费、公开、所有 Chrome Web Store 支持地区、非成人内容。
+- 远程代码：选择“不使用远程代码”。
+- 数据收集：不勾选任何传输型数据类别；评论正文只在设备上瞬时处理，不保存、不上传。
