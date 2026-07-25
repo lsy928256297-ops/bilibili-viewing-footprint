@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f5f7" />
+    <meta name="color-scheme" content="light" />
+    <title>B站观看足迹 · 简易安装</title>
+    <style>
+      :root {
+        color: #303336;
+        background: #f2f5f7;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-synthesis: none;
+        letter-spacing: 0;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: hidden;
+        color: #303336;
+        background: #f2f5f7;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 20;
+        top: 8px;
+        left: 8px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        color: #fff;
+        background: #303336;
+        font-size: 12px;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+      }
+
+      .skip-link:focus-visible {
+        opacity: 1;
+        outline: 2px solid #cf3f70;
+        outline-offset: 2px;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      [id] { scroll-margin-top: 80px; }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+
+      button { font: inherit; letter-spacing: 0; }
+
+      .topbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid #dfe3e8;
+        background: rgb(255 255 255 / 96%);
+      }
+
+      .topbar__inner,
+      .page {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar__inner {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand,
+      .local-badge,
+      .status-line,
+      .copy-button,
+      .privacy-line {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand { min-width: 0; gap: 10px; }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .brand span {
+        display: block;
+        color: #66707c;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .local-badge {
+        min-height: 28px;
+        gap: 6px;
+        padding: 4px 9px;
+        border: 1px solid #cfe6da;
+        border-radius: 6px;
+        color: #1a7b50;
+        background: #f0faf5;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 18px;
+        white-space: nowrap;
+      }
+
+      .local-badge::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #1a7b50;
+        content: "";
+      }
+
+      .page { padding: 52px 0 64px; }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        align-items: center;
+        gap: 56px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid #dfe3e8;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #cf3f70;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 18px;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        color: #303336;
+        font-size: 36px;
+        font-weight: 650;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .intro__copy {
+        max-width: 620px;
+        margin: 16px 0 0;
+        color: #66707c;
+        font-size: 15px;
+        line-height: 26px;
+        text-wrap: pretty;
+      }
+
+      .status-line {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 22px;
+        color: #4f5863;
+        font-size: 12px;
+        line-height: 20px;
+      }
+
+      .status-line span::before {
+        margin-right: 6px;
+        color: #1a7b50;
+        content: "✓";
+        font-weight: 700;
+      }
+
+      .intro__preview {
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid #dfe3e8;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgb(24 28 33 / 8%);
+      }
+
+      .intro__preview img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .steps { padding-top: 44px; }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 650;
+        line-height: 30px;
+      }
+
+      .section-heading p {
+        margin: 0;
+        color: #66707c;
+        font-size: 12px;
+        line-height: 20px;
+      }
+
+      .step-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .step {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid #dfe3e8;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .step__number {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 6px;
+        color: #b72e5d;
+        background: #fff0f5;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .step h3 {
+        margin: 16px 0 6px;
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 22px;
+      }
+
+      .step p {
+        margin: 0;
+        color: #66707c;
+        font-size: 13px;
+        line-height: 22px;
+      }
+
+      code {
+        overflow-wrap: anywhere;
+        color: #303336;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .copy-button {
+        min-height: 34px;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 14px;
+        padding: 6px 10px;
+        border: 1px solid #dfe3e8;
+        border-radius: 6px;
+        color: #303336;
+        background: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 18px;
+        touch-action: manipulation;
+      }
+
+      .copy-button:hover { background: #f7f9fa; }
+
+      .copy-button:active { filter: brightness(0.96); }
+
+      .copy-button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #cf3f70;
+        outline-offset: 2px;
+      }
+
+      .fallback {
+        margin-top: 20px;
+        border-top: 1px solid #dfe3e8;
+        border-bottom: 1px solid #dfe3e8;
+      }
+
+      details { padding: 16px 0; }
+
+      summary {
+        color: #4f5863;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 22px;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      summary:hover { color: #303336; }
+
+      details p {
+        max-width: 760px;
+        margin: 10px 0 0;
+        color: #66707c;
+        font-size: 13px;
+        line-height: 22px;
+      }
+
+      .privacy-line {
+        gap: 9px;
+        margin-top: 24px;
+        color: #66707c;
+        font-size: 12px;
+        line-height: 20px;
+      }
+
+      .privacy-line::before {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        place-items: center;
+        border-radius: 50%;
+        color: #1a7b50;
+        background: #eaf7f0;
+        content: "✓";
+        font-weight: 700;
+      }
+
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        max-width: calc(100% - 40px);
+        padding: 10px 14px;
+        border: 1px solid #cfe6da;
+        border-radius: 6px;
+        color: #155f3e;
+        background: #f0faf5;
+        box-shadow: 0 4px 16px rgb(24 28 33 / 10%);
+        font-size: 12px;
+        line-height: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity 140ms ease, transform 140ms ease;
+      }
+
+      .toast[data-visible="true"] {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 760px) {
+        .page { padding-top: 32px; }
+        .intro { grid-template-columns: 1fr; gap: 28px; }
+        .intro__preview { width: min(100%, 320px); }
+        h1 { font-size: 30px; }
+        .step-list { grid-template-columns: 1fr; }
+        .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+      }
+
+      @media (max-width: 460px) {
+        .topbar__inner, .page { width: min(100% - 24px, 960px); }
+        .local-badge { display: none; }
+        h1 { font-size: 27px; }
+        .step { padding: 18px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#steps-title">跳到安装步骤</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <img src="extension/icon-128.png" width="36" height="36" alt="" />
+          <div>
+            <strong>B站观看足迹</strong>
+            <span>简易安装包 · v1.0.0</span>
+          </div>
+        </div>
+        <span class="local-badge">本地运行，不上传</span>
+      </div>
+    </header>
+
+    <main class="page" id="main-content">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Chrome 桌面版 · 约 2 分钟</p>
+          <h1 id="page-title">解压后，按这 3 步安装</h1>
+          <p class="intro__copy">安装包已经包含完整扩展文件。Chrome 出于安全原因，商店外扩展仍需要你在扩展管理页确认一次。</p>
+          <div class="status-line" aria-label="安装包状态">
+            <span>完整扩展已包含</span>
+            <span>仅需确认 1 次</span>
+            <span>适用于 Chrome 桌面版</span>
+          </div>
+        </div>
+        <figure class="intro__preview">
+          <img src="预览/popup-active.png" width="360" height="492" fetchpriority="high" alt="B站观看足迹扩展弹窗预览" />
+        </figure>
+      </section>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <h2 id="steps-title">安装步骤</h2>
+          <p>Mac 用户也可以直接双击“双击开始安装.command”</p>
+        </div>
+        <ol class="step-list">
+          <li class="step">
+            <span class="step__number" aria-hidden="true">1</span>
+            <h3>打开扩展管理页</h3>
+            <p>在 Chrome 地址栏输入 <code translate="no">chrome://extensions</code>，然后按回车。</p>
+            <button class="copy-button" type="button" data-copy="chrome://extensions" aria-label="复制 Chrome 扩展管理页地址">复制地址</button>
+          </li>
+          <li class="step">
+            <span class="step__number" aria-hidden="true">2</span>
+            <h3>开启开发者模式</h3>
+            <p>打开页面右上角“开发者模式”，再点击左上角“加载已解压的扩展程序”。</p>
+          </li>
+          <li class="step">
+            <span class="step__number" aria-hidden="true">3</span>
+            <h3>选择 extension 文件夹</h3>
+            <p>在文件选择窗口中，选中本安装包里的 <code translate="no">extension</code> 文件夹即可。</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="fallback">
+        <details>
+          <summary>macOS 提示无法打开 .command 怎么办？</summary>
+          <p>右键“双击开始安装.command”，选择“打开”，再确认一次。你也可以完全跳过该文件，直接照上面的 3 步操作。</p>
+        </details>
+        <details>
+          <summary>为什么不能像普通软件一样双击安装？</summary>
+          <p>Chrome 会阻止非 Chrome Web Store 来源的扩展静默安装。商店版审核通过前，“加载已解压的扩展程序”是官方允许的本地安装方式。</p>
+        </details>
+      </div>
+
+      <p class="privacy-line">观看数据仅保存在当前浏览器；评论正文只在发布前于当前页面本地处理，不保存、不上传，也不自动发布。</p>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite">地址已复制</div>
+
+    <script>
+      const button = document.querySelector("[data-copy]");
+      const toast = document.querySelector(".toast");
+      let hideTimer;
+
+      button?.addEventListener("click", async () => {
+        const value = button.dataset.copy || "";
+        try {
+          if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(value);
+          toast.textContent = "地址已复制";
+        } catch {
+          const fallback = document.createElement("textarea");
+          fallback.value = value;
+          fallback.setAttribute("readonly", "");
+          fallback.style.position = "fixed";
+          fallback.style.opacity = "0";
+          document.body.append(fallback);
+          fallback.select();
+          const copied = document.execCommand("copy");
+          fallback.remove();
+          toast.textContent = copied
+            ? "地址已复制"
+            : "请手动输入 chrome://extensions";
+        }
+        toast.dataset.visible = "true";
+        window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(() => {
+          toast.dataset.visible = "false";
+        }, 1800);
+      });
+    </script>
+  </body>
+</html>
