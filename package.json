@@ -7,14 +7,15 @@
   "scripts": {
     "prepare": "wxt prepare",
     "dev": "wxt",
-    "build": "wxt build",
+    "assets:icons": "node scripts/generate-icons.mjs",
+    "build": "pnpm assets:icons && wxt build",
     "assets:store": "node scripts/capture-store-assets.mjs",
     "package:simple": "pnpm build && node scripts/build-simple-installer.mjs",
-    "zip": "wxt zip",
+    "zip": "pnpm assets:icons && wxt zip",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "wxt build && playwright test",
+    "test:e2e": "pnpm build && playwright test",
     "test:e2e:headed": "PW_HEADLESS=0 pnpm test:e2e",
     "test:watch": "vitest",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e"
