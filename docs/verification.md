@@ -1,6 +1,6 @@
 # Verification Record
 
-Date: 2026-07-26 (Asia/Shanghai)
+Date: 2026-07-27 (Asia/Shanghai)
 
 ## Automated Gates
 
@@ -8,7 +8,7 @@ Date: 2026-07-26 (Asia/Shanghai)
 - Vitest: 12 test files, 58 tests passed.
 - Playwright: 1 production-extension smoke test passed in isolated Chromium.
 - The final ZIP was extracted into a fresh temporary directory and loaded successfully as an extension in a second clean Chromium profile.
-- The simple installer ZIP was extracted with Unicode filenames intact; its `.command` file retained executable permissions, passed `zsh -n`, and its nested `extension` directory loaded successfully in a fresh Chromium profile.
+- The simple installer ZIP was extracted with Unicode filenames intact; its optional `右键打开安装助手.command` retained executable permissions, passed `zsh -n`, and its nested `extension` directory loaded as version 1.0.2 in a fresh Chromium profile.
 - Unit and DOM tests cover interval merging, seek gaps, replay, 2x playback, hidden tabs, persistence, expiry, SPA changes, rich text, textarea fallback, duplicate insertion, length limits, popup states, destructive confirmation, queue recovery, and cross-tab clearing.
 - Playwright loads the production MV3 directory into an isolated Chromium profile.
 - The browser smoke test plays a committed WebM fixture, waits for non-zero coverage, enables the real Shadow DOM checkbox, publishes with the keyboard, and verifies that the native fixture handler receives one suffix.
@@ -46,12 +46,12 @@ The release build must contain only packaged JavaScript, CSS, HTML, PNG assets, 
 Final inventory:
 
 ```text
-Version: 1.0.1
+Version: 1.0.2
 Uncompressed files: 65,890 bytes
 Release ZIP: 27,968 bytes
-ZIP SHA-256: 7eb6f2ccc6cca9598ac87c3b3d6feced6d4a5056670961f4d26c880d97a61456
-Popup screenshot SHA-256: a5ff08dc7cec30bfd1635510c3606b849b7654bf28c5de5f2c17543545db3051
-In-page screenshot SHA-256: 5e0b7dbd8ae52076c1580cc2aff995806ffc531f7bbb9cbb705c0ec802813e3c
+ZIP SHA-256: 80fbf4b34156b084c203ee24f17f39f6837e32b268e57c2701d7c7b55edfa023
+Popup screenshot SHA-256: a4f2fb161f0608f1c09718316d394484e68788032fba0d4a4c11d110492e5870
+In-page screenshot SHA-256: bedf8b16c0b51ac23c0064b6df2f231ddaf44c72958c3ae28795fd78b54ccf3c
 ```
 
 Archive entries:
@@ -73,14 +73,14 @@ Static remote-reference review found no remote script, remote font, analytics SD
 
 ## Installer And Store Assets
 
-- Simple installer ZIP: 187,887 bytes.
-- Simple installer SHA-256: `1e4574abaddb463ca21798af7e0989f20dd4599bd30520880e4a3105b02997b7`.
-- Desktop guide screenshot: 1280 × 1128, SHA-256 `147f7a241cc3b081ec8ada493604eabbb0df27bb78905b102932b84c1be06ce1`.
-- Mobile guide screenshot: 390 × 1708, SHA-256 `8e5cc9db31f87e309bc731d29aa63db30321bae67298772fdd13f64a31670252`.
+- Simple installer ZIP: 193,345 bytes.
+- Simple installer SHA-256: `79de608ab91eeb5a5d8e2e512f7a2261371fda14c6fac6fe937fa32e83297278`.
+- Desktop guide screenshot: 1280 × 1182, SHA-256 `217b100e3a161f0f02f788e5cfa04fa59fec54ae3ff8818e342b289cea89d366`.
+- Mobile guide screenshot: 390 × 1762, SHA-256 `32f2a214b55bf50f1f437c01e0484c2efcacba5de43460c933b41ce70e360273`.
 - Chrome Web Store screenshots: two RGB PNG files at exactly 1280 × 800, SHA-256 `541e98954b44a87c825a1ae8286d1d92cb10f1b0baf31bc521cf02de09efc80e` and `65d23c74501e03ccce8ab2af8a432e0333d97e33978504c7983854198fce6e05`.
 - Small promo asset: 440 × 280 RGB PNG without visible text, 8,709 bytes, SHA-256 `7117dea197905e256f2a1571a68fbace3cbd96b35f806639532d00561936852e`.
 - The 128 px store icon has transparent pixel bounds from `(19, 19)` through `(108, 108)`, satisfying the recommended transparent margin; SHA-256 `75062210c9a1db43f59dd1192bc32e966393832e6c246490a67bcb72aab7f3f3`.
-- Desktop and mobile guide layouts were checked for overflow, clipping, missing images, keyboard focus, skip-link behavior, and clipboard fallback.
+- Desktop and mobile guide layouts were checked with every help section expanded; both had zero horizontal overflow, no text outside the viewport, and no missing images. Keyboard focus, skip-link behavior, and clipboard fallback were also checked.
 
 ## Publication Safety
 
