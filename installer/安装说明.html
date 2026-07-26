@@ -421,10 +421,10 @@
         <div>
           <p class="eyebrow">Chrome 桌面版 · 约 2 分钟</p>
           <h1 id="page-title">解压后，按这 3 步安装</h1>
-          <p class="intro__copy">安装包已经包含完整扩展文件。Chrome 出于安全原因，商店外扩展仍需要你在扩展管理页确认一次。</p>
+          <p class="intro__copy">安装包已经包含完整扩展文件。无需运行任何脚本，只要在 Chrome 扩展管理页确认一次即可。</p>
           <div class="status-line" aria-label="安装包状态">
             <span>完整扩展已包含</span>
-            <span>仅需确认 1 次</span>
+            <span>无需运行脚本</span>
             <span>适用于 Chrome 桌面版</span>
           </div>
         </div>
@@ -436,7 +436,7 @@
       <section class="steps" aria-labelledby="steps-title">
         <div class="section-heading">
           <h2 id="steps-title">安装步骤</h2>
-          <p>Mac 用户也可以直接双击“双击开始安装.command”</p>
+          <p>按顺序操作，不需要打开任何 .command 文件</p>
         </div>
         <ol class="step-list">
           <li class="step">
@@ -460,8 +460,12 @@
 
       <div class="fallback">
         <details>
-          <summary>macOS 提示无法打开 .command 怎么办？</summary>
-          <p>右键“双击开始安装.command”，选择“打开”，再确认一次。你也可以完全跳过该文件，直接照上面的 3 步操作。</p>
+          <summary>可选：用安装助手打开所需窗口</summary>
+          <p>在 Finder 中对 <code translate="no">右键打开安装助手.command</code> 执行“右键 → 打开”。不要直接双击。它只会打开安装攻略、Chrome 扩展页和 <code translate="no">extension</code> 文件夹，最终仍由你在 Chrome 中确认。</p>
+        </details>
+        <details>
+          <summary>macOS 仍然提示无法验证怎么办？</summary>
+          <p>点击“完成”，不要移到废纸篓；回到 Finder，再次对 <code translate="no">右键打开安装助手.command</code> 执行“右键 → 打开”。如果不想运行它，直接按上面的 3 步安装即可。</p>
         </details>
         <details>
           <summary>为什么不能像普通软件一样双击安装？</summary>
